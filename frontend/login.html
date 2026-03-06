@@ -1,0 +1,171 @@
+<!-- After successful login, redirect to: -->
+window.location.href = 'add_certificate.html'; ✅
+
+<!-- If already logged in, redirect to: -->
+window.location.href = 'add_certificate.html'; ✅
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login – CertVerify</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #1a237e, #283593);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .login-box {
+        background: white;
+        border-radius: 12px;
+        padding: 45px 40px;
+        width: 100%;
+        max-width: 420px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        text-align: center;
+      }
+      .login-box h2 {
+        color: #1a237e;
+        margin-bottom: 8px;
+        font-size: 26px;
+      }
+      .login-box p {
+        color: #888;
+        margin-bottom: 30px;
+        font-size: 14px;
+      }
+
+      .form-group {
+        text-align: left;
+        margin-bottom: 18px;
+      }
+      .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #555;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      .form-group input:focus {
+        outline: none;
+        border-color: #1a237e;
+      }
+
+      .btn-login {
+        width: 100%;
+        padding: 13px;
+        background: #1a237e;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 5px;
+      }
+      .btn-login:hover {
+        background: #283593;
+      }
+
+      .error-msg {
+        background: #ffebee;
+        color: #c62828;
+        border: 1px solid #c62828;
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-size: 13px;
+        margin-top: 15px;
+        display: none;
+      }
+      .lock-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-box">
+      <div class="lock-icon">🔒</div>
+      <h2>Admin Login</h2>
+      <p>Only authorized admins can add certificates.</p>
+
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter admin username" />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter password"
+          onkeydown="if (event.key === 'Enter') adminLogin();"
+        />
+      </div>
+
+      <button class="btn-login" onclick="adminLogin()">🔐 Login</button>
+
+      <div class="error-msg" id="error-msg"></div>
+    </div>
+
+    <script>
+      // If already logged in, redirect to add certificate
+      if (localStorage.getItem("admin_token")) {
+        window.location.href = "add_certificate.html";
+      }
+
+      async function adminLogin() {
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const errorMsg = document.getElementById("error-msg");
+
+        errorMsg.style.display = "none";
+
+        if (!username || !password) {
+          errorMsg.style.display = "block";
+          errorMsg.textContent = "⚠️ Please enter username and password.";
+          return;
+        }
+
+        try {
+          const response = await fetch("http://127.0.0.1:5000/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            localStorage.setItem("admin_token", data.token);
+            window.location.href = "add_certificate.html";
+          } else {
+            errorMsg.style.display = "block";
+            errorMsg.textContent = "❌ " + data.message;
+          }
+        } catch (err) {
+          errorMsg.style.display = "block";
+          errorMsg.textContent =
+            "❌ Cannot connect to server. Make sure Flask is running.";
+        }
+      }
+    </script>
+  </body>
+</html>

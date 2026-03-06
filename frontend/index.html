@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificate Verification System</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <div class="logo">
+        <div>
+          <h1>🎓 CertHash</h1>
+          <p>Certificate Verification System</p>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="add_certificate.html">Add Certificate</a>
+        <a href="verify.html">Verify</a>
+      </nav>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <h2>Certificate Verification System</h2>
+      <p>
+        Securely add, manage and verify academic certificates using QR codes and
+        SHA-256 hashing
+      </p>
+      <div class="hero-buttons">
+        <a href="add_certificate.html" class="btn btn-primary"
+          >➕ Add Certificate</a
+        >
+        <a href="verify.html" class="btn btn-verify">🔍 Verify Certificate</a>
+      </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards-section">
+      <div class="card">
+        <div class="icon">📄</div>
+        <h3>Add Certificate</h3>
+        <p>
+          Add student academic certificates with subject results, CGPA and other
+          details securely into the system.
+        </p>
+        <a href="add_certificate.html" class="btn btn-success">Add Now</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">🔍</div>
+        <h3>Verify Certificate</h3>
+        <p>
+          Verify the authenticity of a certificate instantly using Folio Number
+          or by scanning the QR code.
+        </p>
+        <a href="verify.html" class="btn btn-verify">Verify Now</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">📋</div>
+        <h3>View Certificate</h3>
+        <p>
+          View complete certificate details including subject results, grades
+          and QR code for any student.
+        </p>
+        <a
+          href="view_certificate.html"
+          class="btn btn-primary"
+          style="background-color: #1a237e; color: white"
+          >View Now</a
+        >
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div style="background: white; padding: 50px 30px; text-align: center">
+      <h2 style="color: #1a237e; margin-bottom: 10px">How It Works</h2>
+      <p style="color: #666; margin-bottom: 40px">
+        Simple 3 step process to secure and verify certificates
+      </p>
+
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          gap: 40px;
+          flex-wrap: wrap;
+        "
+      >
+        <div style="max-width: 200px">
+          <div style="font-size: 40px; margin-bottom: 10px">1️⃣</div>
+          <h3 style="color: #1a237e; margin-bottom: 8px">Add Certificate</h3>
+          <p style="color: #666; font-size: 14px">
+            Enter student and certificate details into the system
+          </p>
+        </div>
+        <div style="max-width: 200px">
+          <div style="font-size: 40px; margin-bottom: 10px">2️⃣</div>
+          <h3 style="color: #1a237e; margin-bottom: 8px">
+            Hash & QR Generated
+          </h3>
+          <p style="color: #666; font-size: 14px">
+            System generates SHA-256 hash and QR code automatically
+          </p>
+        </div>
+        <div style="max-width: 200px">
+          <div style="font-size: 40px; margin-bottom: 10px">3️⃣</div>
+          <h3 style="color: #1a237e; margin-bottom: 8px">Verify Anytime</h3>
+          <p style="color: #666; font-size: 14px">
+            Scan QR code or enter Folio Number to verify instantly
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        © 2025 Certificate Verification System | Secured with SHA-256 Hashing &
+        QR Technology
+      </p>
+    </footer>
+  </body>
+</html>

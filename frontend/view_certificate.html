@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View Certificate</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <div class="logo">
+        <div>
+          <h1>🎓 CertVerify</h1>
+          <p>Certificate Verification System</p>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="add_certificate.html">Add Certificate</a>
+        <a href="verify.html">Verify</a>
+      </nav>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="hero" style="padding: 30px 20px">
+      <h2>📋 View Certificate</h2>
+      <p>Full certificate details with subject results</p>
+    </div>
+
+    <!-- CERTIFICATE CONTAINER -->
+    <div class="certificate-container">
+      <!-- SEARCH BOX -->
+      <div class="form-section" style="text-align: center">
+        <h3>🔎 Search Certificate</h3>
+        <div
+          style="
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+          "
+        >
+          <input
+            type="text"
+            id="search_folio"
+            placeholder="Enter Folio Number e.g. PEC25E14236"
+            style="
+              padding: 12px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+              font-size: 15px;
+              width: 320px;
+            "
+          />
+          <button
+            class="btn btn-blue"
+            style="width: auto; padding: 12px 28px; margin-top: 0"
+            onclick="searchCertificate()"
+          >
+            🔍 Search
+          </button>
+        </div>
+        <div
+          id="searchError"
+          style="color: red; margin-top: 10px; font-size: 14px"
+        ></div>
+      </div>
+
+      <!-- CERTIFICATE BOX -->
+      <div id="certificateBox" style="display: none">
+        <div class="certificate-box">
+          <!-- CERT HEADER -->
+          <div class="cert-header">
+            <h2>🎓 STATEMENT OF MARKS</h2>
+            <h3 id="cert_university">University / Institution</h3>
+            <p
+              id="cert_programme_branch"
+              style="color: #666; margin-top: 5px"
+            ></p>
+          </div>
+
+          <!-- STUDENT INFO -->
+          <div class="cert-info-grid">
+            <div class="cert-info-item">
+              <label>Student Name</label>
+              <p id="cert_name">-</p>
+            </div>
+            <div class="cert-info-item">
+              <label>Register Number</label>
+              <p id="cert_register">-</p>
+            </div>
+            <div class="cert-info-item">
+              <label>Gender</label>
+              <p id="cert_gender">-</p>
+            </div>
+            <div class="cert-info-item">
+              <label>Date of Birth</label>
+              <p id="cert_dob">-</p>
+            </div>
+            <div class="cert-info-item">
+              <label>Programme</label>
+              <p id="cert_programme">-</p>
+            </div>
+            <div class="cert-info-item">
+              <label>Branch</label>
+              <p id="cert_branch">-</p>
+            </div>
+            <div class="cert-info-item">
+              <label>Regulation</label>
+              <p id="cert_regulation">-</p>
+            </div>
+            <div class="cert-info-item">
+              <label>Semester</label>
+              <p id="cert_semester">-</p>
+            </div>
+            <div class="cert-info-item">
+              <label>Month & Year of Exam</label>
+              <p id="cert_month_year">-</p>
+            </div>
+            <div class="cert-info-item">
+              <label>Date of Publication</label>
+              <p id="cert_date_pub">-</p>
+            </div>
+            <div class="cert-info-item">
+              <label>Folio No</label>
+              <p id="cert_folio">-</p>
+            </div>
+            <div class="cert-info-item">
+              <label>Sl. No</label>
+              <p id="cert_slno">-</p>
+            </div>
+          </div>
+
+          <!-- SUBJECT TABLE -->
+          <h3 style="color: #1a237e; margin-bottom: 15px">
+            📚 Subject Results
+          </h3>
+          <div style="overflow-x: auto">
+            <table class="subject-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Course Code</th>
+                  <th>Course Title</th>
+                  <th>Credits</th>
+                  <th>Letter Grade</th>
+                  <th>Grade Point</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="cert_subjects">
+                <!-- filled dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- PERFORMANCE SUMMARY -->
+          <div
+            style="
+              background: #f5f5f5;
+              border-radius: 8px;
+              padding: 20px;
+              margin-top: 25px;
+            "
+          >
+            <h3 style="color: #1a237e; margin-bottom: 15px">
+              📊 Performance Summary
+            </h3>
+            <div class="cert-info-grid">
+              <div class="cert-info-item">
+                <label>Credits Registered</label>
+                <p id="cert_credits_reg">-</p>
+              </div>
+              <div class="cert-info-item">
+                <label>Credits Earned</label>
+                <p id="cert_credits_earned">-</p>
+              </div>
+              <div class="cert-info-item">
+                <label>Grade Points Earned</label>
+                <p id="cert_grade_points">-</p>
+              </div>
+              <div class="cert-info-item">
+                <label>GPA</label>
+                <p id="cert_gpa">-</p>
+              </div>
+              <div class="cert-info-item">
+                <label>CGPA</label>
+                <p
+                  id="cert_cgpa"
+                  style="font-size: 18px; font-weight: 700; color: #1a237e"
+                >
+                  -
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FOOTER WITH QR -->
+          <div class="cert-footer">
+            <div>
+              <p style="font-size: 13px; color: #666">
+                Certificate Hash (SHA-256):
+              </p>
+              <p
+                id="cert_hash"
+                style="
+                  font-size: 11px;
+                  word-break: break-all;
+                  color: #333;
+                  max-width: 500px;
+                "
+              >
+                -
+              </p>
+            </div>
+            <div class="qr-section" style="text-align: center">
+              <img
+                id="cert_qr"
+                src=""
+                alt="QR Code"
+                style="
+                  width: 120px;
+                  height: 120px;
+                  border: 2px solid #ddd;
+                  border-radius: 8px;
+                "
+              />
+              <p style="font-size: 11px; color: #666; margin-top: 5px">
+                Scan to Verify
+              </p>
+            </div>
+          </div>
+
+          <!-- PRINT BUTTON -->
+          <div style="text-align: center; margin-top: 25px">
+            <button
+              class="btn btn-blue"
+              style="width: auto; padding: 12px 30px"
+              onclick="window.print()"
+            >
+              🖨️ Print Certificate
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        © 2025 Certificate Verification System | Secured with SHA-256 Hashing &
+        QR Technology
+      </p>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

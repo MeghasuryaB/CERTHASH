@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Certificate</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <div class="logo">
+        <div>
+          <h1>🎓 CertVerify</h1>
+          <p>Certificate Verification System</p>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="add_certificate.html">Add Certificate</a>
+        <a href="view_certificate.html">View Certificate</a>
+        <a href="verify.html">Verify</a>
+        <a href="#" onclick="logout()" style="color: #ff6b6b">🚪 Logout</a>
+      </nav>
+
+      <script>
+        function logout() {
+          localStorage.removeItem("admin_token");
+          window.location.href = "login.html";
+        }
+      </script>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="hero" style="padding: 30px 20px">
+      <h2>➕ Add New Certificate</h2>
+      <p>Fill in the student and certificate details below</p>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-container">
+      <!-- STUDENT DETAILS -->
+      <div class="form-section">
+        <h3>👤 Student Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Register Number *</label>
+            <input
+              type="text"
+              id="register_number"
+              placeholder="e.g. 711521104236"
+            />
+          </div>
+          <div class="form-group">
+            <label>Student Name *</label>
+            <input type="text" id="name" placeholder="e.g. John Doe" />
+          </div>
+          <div class="form-group">
+            <label>Gender *</label>
+            <select id="gender">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date of Birth *</label>
+            <input type="date" id="date_of_birth" />
+          </div>
+          <div class="form-group">
+            <label>Programme *</label>
+            <input type="text" id="programme" placeholder="e.g. B.E" />
+          </div>
+          <div class="form-group">
+            <label>Branch *</label>
+            <input
+              type="text"
+              id="branch"
+              placeholder="e.g. Computer Science and Engineering"
+            />
+          </div>
+          <div class="form-group">
+            <label>Regulation *</label>
+            <input type="text" id="regulation" placeholder="e.g. 2021" />
+          </div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATE DETAILS -->
+      <div class="form-section">
+        <h3>📄 Certificate Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Sl. No *</label>
+            <input type="text" id="sl_no" placeholder="e.g. 1" />
+          </div>
+          <div class="form-group">
+            <label>Folio No *</label>
+            <input type="text" id="folio_no" placeholder="e.g. PEC25E14236" />
+          </div>
+          <div class="form-group">
+            <label>Semester *</label>
+            <select id="semester">
+              <option value="">Select Semester</option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Month & Year of Exam *</label>
+            <input
+              type="text"
+              id="month_year_of_exam"
+              placeholder="e.g. November 2024"
+            />
+          </div>
+          <div class="form-group">
+            <label>Date of Publication *</label>
+            <input type="date" id="date_of_publication" />
+          </div>
+          <div class="form-group">
+            <label>Credits Registered *</label>
+            <input
+              type="number"
+              id="credits_registered"
+              placeholder="e.g. 24"
+            />
+          </div>
+          <div class="form-group">
+            <label>Credits Earned *</label>
+            <input type="number" id="credits_earned" placeholder="e.g. 24" />
+          </div>
+          <div class="form-group">
+            <label>Grade Points Earned *</label>
+            <input
+              type="number"
+              id="grade_points_earned"
+              placeholder="e.g. 210"
+            />
+          </div>
+          <div class="form-group">
+            <label>GPA *</label>
+            <input type="number" step="0.01" id="gpa" placeholder="e.g. 8.75" />
+          </div>
+          <div class="form-group">
+            <label>CGPA *</label>
+            <input
+              type="number"
+              step="0.01"
+              id="cgpa"
+              placeholder="e.g. 8.50"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBJECT RESULTS -->
+      <div class="form-section">
+        <h3>📚 Subject Results</h3>
+        <p style="color: #666; font-size: 13px; margin-bottom: 15px">
+          Enter subject wise results below
+        </p>
+
+        <div style="overflow-x: auto">
+          <table class="subject-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Course Code</th>
+                <th>Course Title</th>
+                <th>Credits</th>
+                <th>Letter Grade</th>
+                <th>Grade Point</th>
+                <th>Result</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="subjectTableBody">
+              <!-- Rows added dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <button
+          class="btn btn-success"
+          style="margin-top: 15px"
+          onclick="addSubjectRow()"
+        >
+          ➕ Add Subject
+        </button>
+      </div>
+
+      <!-- SUBMIT BUTTON -->
+      <div class="form-section" style="text-align: center">
+        <button class="btn btn-blue" onclick="submitCertificate()">
+          💾 Save Certificate
+        </button>
+        <div
+          id="submitMessage"
+          style="margin-top: 20px; font-size: 15px; font-weight: 600"
+        ></div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        © 2025 Certificate Verification System | Secured with SHA-256 Hashing &
+        QR Technology
+      </p>
+    </footer>
+
+    <script src="js/add_certificate.js"></script>
+  </body>
+</html>

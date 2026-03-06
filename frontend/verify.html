@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Certificate</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <div class="logo">
+        <div>
+          <h1>CertVerify</h1>
+          <p>Certificate Verification System</p>
+        </div>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="add_certificate.html">Add Certificate</a>
+        <a href="view_certificate.html">View Certificate</a>
+        <a href="verify.html">Verify</a>
+      </nav>
+    </div>
+
+    <!-- VERIFY SECTION -->
+    <div class="verify-container">
+      <div class="verify-box">
+        <h2>🔐 Verify Certificate</h2>
+        <p>
+          Enter the Folio Number and SHA-256 Hash to verify the authenticity of
+          a certificate.
+        </p>
+
+        <div class="form-group" style="text-align: left; margin-bottom: 15px">
+          <label>Folio Number</label>
+          <input type="text" id="folio_no" placeholder="Enter Folio Number" />
+        </div>
+
+        <div class="form-group" style="text-align: left; margin-bottom: 20px">
+          <label>Certificate Hash (SHA-256)</label>
+          <input type="text" id="cert_hash" placeholder="Enter SHA-256 Hash" />
+        </div>
+
+        <button
+          onclick="verifyCertificate()"
+          class="btn btn-verify"
+          style="width: 100%; padding: 14px; font-size: 16px"
+        >
+          🔍 Verify Certificate
+        </button>
+
+        <!-- RESULT BOX -->
+        <div id="result-box" class="verify-result"></div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>&copy; 2024 Certificate Verification System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/verify.js"></script>
+  </body>
+</html>
